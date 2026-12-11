@@ -10,6 +10,14 @@ public class Percobaan2 {
         }
     }
 
+    static  int hitungPangkatIteratif(int x, int y) {
+        int hasil = 1;
+        for (int i = 1; i <= y; i++) {
+            hasil = hasil * x;
+        }
+        return hasil;
+    }
+
     public static void main (String[] args) {
         Scanner sc = new Scanner (System.in);
 
@@ -20,8 +28,12 @@ public class Percobaan2 {
         System.out.print("pangkat: ");
         pangkat =sc.nextInt();
 
+        System.out.println("Hasil Rekursif: ");
         int hasil = hitungPangkat(bilangan, pangkat);
-
         System.out.println(" = " + hasil);
+
+        System.out.println("Hasil Interatif: ");
+        System.out.println(hitungPangkatIteratif(bilangan, pangkat));
     }
+
 }
