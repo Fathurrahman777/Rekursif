@@ -1,16 +1,16 @@
 import java.util.Scanner;
 public class Percobaan3 {
-    static double hitungLaba(double saldo, int tahun) {
+    static double hitungLaba(double saldo, int tahun, double persenLaba) {
         if (tahun == 0) {
             return (saldo);
         } else {
-            return (1.11 * hitungLaba(saldo, tahun - 1));
+            return ((1 + persenLaba / 100.0) * hitungLaba(saldo, tahun - 1, persenLaba));
         }
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        double saldoAwal;
+        double saldoAwal, persenLaba;
         int tahun;
 
 
@@ -18,8 +18,10 @@ public class Percobaan3 {
         saldoAwal = sc.nextDouble();
         System.out.print("Lamanya investasi (tahun) :");
         tahun = sc.nextInt();
+        System.out.print("Persentase laba (%) : ");
+        persenLaba = sc.nextDouble();
 
         System.out.print("Jumlah saldo setelah " + tahun + " tahun : ");
-        System.out.print(hitungLaba (saldoAwal, tahun));
+        System.out.print(hitungLaba (saldoAwal, tahun, persenLaba));
     }
 }
