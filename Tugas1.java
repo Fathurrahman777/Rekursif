@@ -15,6 +15,19 @@ public class Tugas1 {
         }
     }
 
+    static int jumlahIteratif(int n, boolean isGanjil) {
+        int total = 0;
+        for (int i = 1; i <= n; i++) {
+            int bil = isGanjil ? (2 * i - 1) : (2 * i);
+            System.out.print(bil);
+            if ( i < n) {
+                System.out.print(" + ");
+            }
+            total += bil;
+        }
+        return total;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         
@@ -24,15 +37,17 @@ public class Tugas1 {
 
         System.out.println("Rekursif: ");
         System.out.println(" = " + jumlahRekursif(nGanjil, true));
+        System.out.println("Iteratif: ");
+        System.out.println(" = " + jumlahIteratif(nGanjil, true));
 
         System.out.println();
 
         System.out.println("Absen genap: ");
         System.out.print("Masukkan N: ");
         int nGenap = sc.nextInt();
-
         System.out.println("Rekursif: ");
         System.out.println(" = " + jumlahRekursif(nGenap, false));
-    
+        System.out.println("Iteratif: ");
+        System.out.println(" = " + jumlahIteratif(nGenap, false));
     }
 }
